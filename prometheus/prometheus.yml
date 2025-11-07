@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9094
+
+rule_files:
+  - "rules/*.yml"
+
+scrape_configs:
+  - job_name: 'nginx'
+    static_configs:
+      - targets: ['nginx:8081']
+
+  - job_name: 'node'
+    static_configs:
+      - targets: ['node-exporter:9101']

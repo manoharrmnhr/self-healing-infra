@@ -1,0 +1,18 @@
+---
+- name: Auto-heal services
+  hosts: localhost
+  become: yes
+  tasks:
+    - name: Restart Nginx service
+      docker_container:
+        name: self-healing-infra_nginx_1
+        state: started
+        restart: yes
+      when: alert_name == "NginxDown"
+
+    - name: Handle high CPU usage
+      docker_container:
+        name: self-healing-infra_nginx_1
+        state: started
+        restart: yes
+      when: alert_name == "HighCPUUsage"
